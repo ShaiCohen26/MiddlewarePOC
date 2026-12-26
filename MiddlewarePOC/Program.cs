@@ -3,6 +3,13 @@ using Microsoft.Extensions.Logging;
 using MiddlewarePOC.Commands;
 using MiddlewarePOC.Commands.Common;
 using MiddlewarePOC.Commands.Middleware;
+using MiddlewarePOC.Messaging;
+
+if (args.Contains("kafka"))
+{
+	await KafkaExample.Run();
+	return;
+}
 
 try
 {
