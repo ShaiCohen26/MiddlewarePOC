@@ -5,6 +5,8 @@ VisualStudioVersion = 17.4.33205.214
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MiddlewarePOC", "MiddlewarePOC\MiddlewarePOC.csproj", "{016C8FF1-6E9F-4655-8219-8EF9355007ED}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MiddlewarePOC.Tests", "MiddlewarePOC.Tests\MiddlewarePOC.Tests.csproj", "{F4E5FE31-C427-4058-B359-C3F116B20A2A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{016C8FF1-6E9F-4655-8219-8EF9355007ED}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{016C8FF1-6E9F-4655-8219-8EF9355007ED}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{016C8FF1-6E9F-4655-8219-8EF9355007ED}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F4E5FE31-C427-4058-B359-C3F116B20A2A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F4E5FE31-C427-4058-B359-C3F116B20A2A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F4E5FE31-C427-4058-B359-C3F116B20A2A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F4E5FE31-C427-4058-B359-C3F116B20A2A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

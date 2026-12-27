@@ -26,15 +26,14 @@ IServiceProvider ConfigureServices()
 	var services = new ServiceCollection();
 
 	// Register command and query handlers
-	services.AddTransient<ICommandHandler<DoSomethingImportantCommand>, DoSomethingImportantCommandHandler>();
+	services.AddCommandHandler<DoSomethingImportantCommand, DoSomethingImportantCommandHandler>();
 	//services.AddTransient<IQueryHandler<MyQuery, MyQueryResult>, MyQueryHandler>();
 
-	// Register middlewares
-	services.AddTransient<ICommandMiddleware<DoSomethingImportantCommand>, LoggingCommandMiddleware<DoSomethingImportantCommand>>();
+	// Register the command dispatcher and its middlewares
+	services.AddCommandPipeline();
 	//services.AddTransient<IQueryMiddleware<MyQuery, MyQueryResult>, LoggingQueryMiddleware<MyQuery, MyQueryResult>>();
 
-	// Register dispatchers
-	services.AddTransient<ICommandDispatcher, CommandDispatcher>();
+	// Register the query dispatcher
 	services.AddTransient<IQueryDispatcher, QueryDispatcher>();
 
 	// Register the logging services
