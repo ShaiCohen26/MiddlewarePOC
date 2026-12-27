@@ -7,14 +7,14 @@ class CommandDispatcher : ICommandDispatcher
 
 	public CommandDispatcher(IServiceProvider serviceProvider) => _serviceProvider = serviceProvider;
 
-	public async Task Dispatch<TCommand>(TCommand command, CancellationToken cancellation)
+	public async Task<Result> Dispatch<TCommand>(TCommand command, CancellationToken cancellation) where TCommand : ICommand
 	{
 		var middlewares = _serviceProvider.GetServices<ICommandMiddleware<TCommand>>().ToList();
 		middlewares.Reverse();
-		Func<TCommand, CancellationToken, Task> next = async (cmd, token) =>
+		Func<TCommand, CancellationToken, Task<Result>> next = async (cmd, token) =>
 		{
 			var handler = _serviceProvider.GetRequiredService<ICommandHandler<TCommand>>();
-			await handler.Handle(cmd, token);
+			return await handler.Handle(cmd, token);
 		};
 
 		foreach (var middleware in middlewares)
@@ -23,6 +23,6 @@ class CommandDispatcher : ICommandDispatcher
 			next = async (cmd, token) => await middleware.Handle(cmd, token, previousNext);
 		}
 
-		await next(command, cancellation);
+		return await next(command, cancellation);
 	}
 }

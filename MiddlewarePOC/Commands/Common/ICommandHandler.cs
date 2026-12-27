@@ -1,4 +1,6 @@
-﻿interface ICommandHandler<in TCommand>
+﻿using MiddlewarePOC.Commands.Common;
+
+interface ICommandHandler<in TCommand> where TCommand : ICommand
 {
-	Task Handle(TCommand command, CancellationToken cancellation);
+	Task<Result> Handle(TCommand command, CancellationToken cancellation);
 }
