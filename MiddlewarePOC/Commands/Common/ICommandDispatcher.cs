@@ -8,5 +8,5 @@ namespace MiddlewarePOC.Commands.Common;
 
 interface ICommandDispatcher
 {
-	Task Dispatch<TCommand>(TCommand command, CancellationToken cancellation);
+	Task<Result> Dispatch<TCommand>(TCommand command, CancellationToken cancellation) where TCommand : ICommand;
 }

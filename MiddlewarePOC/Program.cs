@@ -2,13 +2,22 @@
 using Microsoft.Extensions.Logging;
 using MiddlewarePOC.Commands;
 using MiddlewarePOC.Commands.Common;
+using MiddlewarePOC.Commands.InMemory;
 using MiddlewarePOC.Commands.Middleware;
 
 try
 {
 	var serviceProvider = ConfigureServices();
 	var commandDispatcher = serviceProvider.GetRequiredService<ICommandDispatcher>();
-	await commandDispatcher.Dispatch(new DoSomethingImportantCommand("handle exceptions"), CancellationToken.None);
+
+	var command = new DoSomethingImportantCommand(Guid.NewGuid(), "SH-1042", "open the gate");
+	await commandDispatcher.Dispatch(command, CancellationToken.None);
+
+	// The same message again: skipped
+	await commandDispatcher.Dispatch(command, CancellationToken.None);
+
+	// A command that can never work: dead-lettered
+	await commandDispatcher.Dispatch(new DoSomethingImportantCommand(Guid.NewGuid(), "SH-1042", ""), CancellationToken.None);
 }
 catch (Exception ex)
 {
@@ -26,15 +35,17 @@ IServiceProvider ConfigureServices()
 	var services = new ServiceCollection();
 
 	// Register command and query handlers
-	services.AddTransient<ICommandHandler<DoSomethingImportantCommand>, DoSomethingImportantCommandHandler>();
+	services.AddCommandHandler<DoSomethingImportantCommand, DoSomethingImportantCommandHandler>();
 	//services.AddTransient<IQueryHandler<MyQuery, MyQueryResult>, MyQueryHandler>();
 
-	// Register middlewares
-	services.AddTransient<ICommandMiddleware<DoSomethingImportantCommand>, LoggingCommandMiddleware<DoSomethingImportantCommand>>();
+	// Register the command dispatcher and its middlewares
+	services.AddCommandPipeline();
+	services.AddSingleton<InMemoryProcessedMessages>();
+	services.AddSingleton<IProcessedMessages>(provider => provider.GetRequiredService<InMemoryProcessedMessages>());
+	services.AddSingleton<IDeadLetterTopic, InMemoryDeadLetterTopic>();
 	//services.AddTransient<IQueryMiddleware<MyQuery, MyQueryResult>, LoggingQueryMiddleware<MyQuery, MyQueryResult>>();
 
-	// Register dispatchers
-	services.AddTransient<ICommandDispatcher, CommandDispatcher>();
+	// Register the query dispatcher
 	services.AddTransient<IQueryDispatcher, QueryDispatcher>();
 
 	// Register the logging services
